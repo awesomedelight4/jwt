@@ -1,0 +1,15 @@
+ JWT is just three base64url chunks. Run this Python — no libraries needed:
+import base64, json
+
+token = "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjoiNDQxIiwicm9sZSI6ImRvY3RvciIsImhvc3BpdGFsIjoiTWVkaUNvcmUiLCJpYXQiOjE3MTYzMDAwMDAsImV4cCI6MTcxNjMwMzYwMH0.SIGNATURE_PLACEHOLDER"
+
+parts = token.split(".")
+
+def decode_part(s):
+    # base64url needs padding
+    s += "=" * (4 - len(s) % 4)
+    return json.loads(base64.urlsafe_b64decode(s))
+
+print("Header: ", decode_part(parts[0]))
+print("Payload:", decode_part(parts[1]))
+print("Sig bytes:", len(parts[2]), "chars")
